@@ -30,7 +30,7 @@ class Codigos extends CI_Model
             }
         }
 
-        $archivo =  $config['titulo'] . 'QR.png';
+        $archivo =  $config['titulo'] . '_' . uniqid('', true) . '.png';
         $archivo = str_replace('/', '_', $archivo);
         $archivo = str_replace(':', '_', $archivo);
         $archivo = str_replace('*', '_', $archivo);
@@ -42,7 +42,6 @@ class Codigos extends CI_Model
         $archivo = str_replace(' ', '_', $archivo);
         //$archivo = "archivo_QR.png";
         $filename = $dir .'/'. $archivo;
-        unlink($filename);
         //$filename = $archivo;
 
         /* PARAMETROS DEL CODIGO QR*/
